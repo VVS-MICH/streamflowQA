@@ -37,9 +37,12 @@ npx playwright show-report
 #Opens the HTML report after a test run.
 ```
 
-### flakiness mitigation notes
-Strategy,Implementation in Code
-Isolating State,"Network mocking returns a deterministic public key and a unique, time-stamped mocked contract ID, preventing conflicts and ensuring tests are run against a clean slate."
-Avoiding Race Conditions,"We use web-first assertions (await expect(...).toBeVisible()) to dynamically wait for the UI to reflect the mocked API success, ensuring stability after transaction submission."
-Waiting for Indexer Propagation,This real-world latency is eliminated because the Streamflow API mock immediately returns the successful contract creation status and the new Contract ID.
-Robust Selectors,"We prioritize Playwright's Web-First Locators (getByRole, getByText) over brittle CSS/XPath selectors for resilience against UI changes."
+# flakiness mitigation notes
+### Isolating State
+Network mocking returns a deterministic public key and a unique, time-stamped mocked contract ID, preventing conflicts and ensuring tests are run against a clean slate."
+### Avoiding Race Conditions
+We use web-first assertions (await expect(...).toBeVisible()) to dynamically wait for the UI to reflect the mocked API success, ensuring stability after transaction submission."
+### Waiting for Indexer Propagation
+This real-world latency is eliminated because the Streamflow API mock immediately returns the successful contract creation status and the new Contract ID.
+### Robust Selectors
+I ensured I prioritize Playwright's Web-First Locators (getByRole, getByText) over brittle CSS/XPath selectors for resilience against UI changes."
